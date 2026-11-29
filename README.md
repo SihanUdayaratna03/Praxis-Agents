@@ -27,11 +27,11 @@ uv run praxis demo seed       # load Praxis's own history into it
 ```
 
 `praxis demo seed` reads this repository's own `docs/adr/` and `docs/dogfood/` —
-37 architecture decisions, the 152 assumptions they rest on, and 13 phase
-estimates with their outcomes. It writes 621 records and runs the monitor:
+38 architecture decisions, the 155 assumptions they rest on, and 13 phase
+estimates with their outcomes. It writes 633 records and runs the monitor:
 
 ```
-152 predicate(s) evaluated against docs/dogfood/facts.json — 1 breached
+155 predicate(s) evaluated against docs/dogfood/facts.json — 1 breached
   The predicate `segmenter_f1 - paragraph_floor_f1 >= 0.05` evaluated false
   against the facts this run was given, so the assumption "Block grouping
   extracts better than the deterministic paragraph floor" no longer holds.
@@ -206,11 +206,11 @@ the reports say so beneath their own tables.
 
 | | |
 | --- | --- |
-| Tests | **3431 passed**, coverage **98.57%** (gate 85%) |
-| ADRs | **37**, each written in Praxis's own schema |
-| ADR predicates that parse | 151 of 152 — **0.9934** |
+| Tests | **3459 passed**, coverage **98.58%** (gate 85%) |
+| ADRs | **38**, each written in Praxis's own schema |
+| ADR predicates that parse | 154 of 155 — **0.9935** |
 | Store schema | version 4 |
-| Demo store | 621 records, 1 breach |
+| Demo store | 633 records, 1 breach |
 
 Run the checks exactly as CI does:
 
@@ -272,7 +272,7 @@ docs/dogfood/    Praxis's predictions about its own construction, and the facts
 | [`docs/PITCH.md`](docs/PITCH.md) | Twenty minutes: the demo, the four things worth looking at, and what is not true yet |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Every component, what is built, and the data model |
 | [`docs/FUSION.md`](docs/FUSION.md) | The claim the product exists to make, and what is not built |
-| [`docs/adr/`](docs/adr/) | 37 decisions with their assumptions, predicates and expiry conditions |
+| [`docs/adr/`](docs/adr/) | 38 decisions with their assumptions, predicates and expiry conditions |
 | [`docs/reports/`](docs/reports/) | What each phase delivered and what the metrics said |
 | [`BACKLOG.md`](BACKLOG.md) | Known work, with the reason it was deferred |
 
