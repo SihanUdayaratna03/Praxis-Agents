@@ -35,6 +35,7 @@ from praxis.cli_fuse import fuse
 from praxis.cli_govern import govern
 from praxis.cli_monitor import contradictions, formalize, monitor, why
 from praxis.cli_serve import serve
+from praxis.cli_sre import sre_report
 from praxis.cli_tables import configuration_table, links_table, records_table, routing_table
 from praxis.config.models import (
     NON_LLM_AGENTS,
@@ -97,6 +98,13 @@ demo_app = typer.Typer(
 )
 app.add_typer(demo_app, name="demo")
 demo_app.command(name="seed")(demo_seed)
+
+sre_app = typer.Typer(
+    help="Check an RCA agent's diagnoses against what happened.",
+    no_args_is_help=True,
+)
+app.add_typer(sre_app, name="sre")
+sre_app.command(name="report")(sre_report)
 
 console = Console()
 

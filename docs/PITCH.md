@@ -24,8 +24,8 @@ uv run praxis serve            # http://127.0.0.1:8000
 ```
 
 No key, no account, no network after the install — invariant 1, and CI has no
-secret. `praxis demo seed` loads **this repository's own history**: 37 ADRs, the
-152 assumptions they rest on, 13 phase estimates and their outcomes, 621 records
+secret. `praxis demo seed` loads **this repository's own history**: 38 ADRs, the
+155 assumptions they rest on, 13 phase estimates and their outcomes, 633 records
 in all. Nothing in it is invented, and
 [`tests/demo/test_seed.py`](../tests/demo/test_seed.py) proves that rather than
 asserting it — every span is replayed against its document's bytes.
@@ -76,7 +76,7 @@ finding cannot disagree ([ADR 0032](adr/0032-abstention-is-arithmetic-and-is-nev
 | The thesis, mechanism by mechanism | [`docs/FUSION.md`](FUSION.md) |
 | Every component's contribution, one rung at a time | [`docs/reports/phase-10.md`](reports/phase-10.md) — 7 cumulative rungs, `praxis eval --ablate` |
 | What each phase shipped and what the metrics said | [`docs/reports/`](reports/) — one report per phase, 0 to 12 |
-| Why each design choice, with its assumptions and expiry | [`docs/adr/`](adr/) — 37 records in Praxis's own schema |
+| Why each design choice, with its assumptions and expiry | [`docs/adr/`](adr/) — 38 records in Praxis's own schema |
 | The predictions, made before the work | [`docs/dogfood/estimates.jsonl`](dogfood/estimates.jsonl) |
 | What actually happened to them | [`docs/dogfood/outcomes.jsonl`](dogfood/outcomes.jsonl) |
 | The self-analysis, pinned as tests | [`tests/demo/test_history.py`](../tests/demo/test_history.py) |
@@ -119,8 +119,8 @@ mock draws each field of an answer independently, so a cited passage and a
 quotation agree only by chance. Every table that reports such a number carries
 that caveat under it rather than in a footnote somewhere else.
 
-**Most of this project's own assumptions are unverified.** Of 152: **1**
-breached, **18** holding, **18** expired, and **115** unverified because
+**Most of this project's own assumptions are unverified.** Of 155: **1**
+breached, **18** holding, **18** expired, and **118** unverified because
 nothing has measured them. Three quarters of this system's stated beliefs about
 itself have never been checked, and the dashboard shows that as the majority it
 is rather than filtering it out of the chart.
