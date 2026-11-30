@@ -19,6 +19,7 @@ agent's stated confidence held up.
 | `deploy/gameday/run.py`: scripted agent, fault injection, reports for `praxis sre report` | Written and tested in CI in replay mode. Not yet run against a cluster |
 | Reading a real OpenChoreo report | Not done. The export format is not verified (ADR 0039) |
 | Running Praxis on an OpenChoreo cluster (k3d) | Not done |
+| `deploy/aws/terraform/`, `scripts/teardown-aws.sh` (VPC, Spot EKS, ECR, GitHub OIDC role, budget alarm) | Written. Offline checks in CI (no identifiers, no default for personal values) and `terraform fmt`/`validate` in CI. **Never applied**, `validate` has not been seen passing yet |
 | Running on AWS (EKS) | Not done |
 
 Nothing here has touched a cluster or an AWS account.
@@ -43,6 +44,8 @@ not prove what caused an incident.
 
 ## Next
 
-OpenChoreo and AWS steps are in `docs/reports/NEXT.md` once agreed. Costs: an EKS
-cluster bills by the hour, so anything AWS ships with a teardown script and a
-budget alarm, and nothing is applied without the owner running it.
+The AWS stack is in `deploy/aws/`; see its README. Costs: the EKS control plane is
+listed at $0.10 per cluster per hour (AWS EKS pricing page, read 2026-11-30), and
+nodes, load balancers and volumes bill separately. Everything AWS ships with a
+teardown script and a budget alarm, and nothing is applied without the owner
+running it.
