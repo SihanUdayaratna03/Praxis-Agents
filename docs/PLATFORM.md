@@ -16,6 +16,7 @@ agent's stated confidence held up.
 | `praxis sre report` | Written and tested in CI |
 | Fixtures in `docs/dogfood/sre/` | **Synthetic.** Not recorded from any real system |
 | `Dockerfile`, `deploy/victim/` (fault-injectable service), `deploy/openchoreo/*.yaml` | Written. Victim tested in CI; CI builds both images and smoke-tests them. Not yet applied to a cluster. See `deploy/README.md` |
+| `deploy/gameday/run.py`: scripted agent, fault injection, reports for `praxis sre report` | Written and tested in CI in replay mode. Not yet run against a cluster |
 | Reading a real OpenChoreo report | Not done. The export format is not verified (ADR 0039) |
 | Running Praxis on an OpenChoreo cluster (k3d) | Not done |
 | Running on AWS (EKS) | Not done |

@@ -206,7 +206,7 @@ the reports say so beneath their own tables.
 
 | | |
 | --- | --- |
-| Tests | **3467 passed**, coverage **98.58%** (gate 85%) |
+| Tests | **3473 passed**, coverage **98.58%** (gate 85%) |
 | ADRs | **39**, each written in Praxis's own schema |
 | ADR predicates that parse | 157 of 158 — **0.9937** |
 | Store schema | version 4 |
