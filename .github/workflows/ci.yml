@@ -81,6 +81,19 @@ jobs:
           VIRTUAL_ENV=/tmp/verify uv pip install dist/*.whl
           /tmp/verify/bin/praxis version
 
+  terraform:
+    name: terraform validate
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: deploy/aws/terraform
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false
+      - run: terraform validate
+
   containers:
     name: container images
     runs-on: ubuntu-latest

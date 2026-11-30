@@ -162,3 +162,11 @@ irreversible in reputation terms even though the flag itself is not.
 - **Alert rule with `triggerAiRca`.** The Trait/alert shape is not read yet, so it
   is not authored.
 - **Real RCA report mapping.** ADR 0039. Needs one real report to map.
+
+## S3 snapshots of the Praxis store
+
+Reason deferred: nothing writes snapshots yet, so a bucket would be unused (ADR 0041). Add the bucket and a Pod Identity role together with a snapshot command.
+
+## Auto-teardown of the AWS stack
+
+Reason deferred: needs a scheduler with permission to destroy the cluster, which is a bigger blast radius than the budget alarm that exists today.

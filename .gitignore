@@ -55,3 +55,10 @@ desktop.ini
 # --- absolute paths that cannot run in CI, and a drifted copy of CLAUDE.md.
 .codex/
 AGENTS.md
+
+# Terraform state and local variables never go in the repo.
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+*.auto.tfvars
