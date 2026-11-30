@@ -27,11 +27,11 @@ uv run praxis demo seed       # load Praxis's own history into it
 ```
 
 `praxis demo seed` reads this repository's own `docs/adr/` and `docs/dogfood/` —
-40 architecture decisions, the 161 assumptions they rest on, and 13 phase
-estimates with their outcomes. It writes 657 records and runs the monitor:
+41 architecture decisions, the 164 assumptions they rest on, and 13 phase
+estimates with their outcomes. It writes 669 records and runs the monitor:
 
 ```
-161 predicate(s) evaluated against docs/dogfood/facts.json — 1 breached
+164 predicate(s) evaluated against docs/dogfood/facts.json — 1 breached
   The predicate `segmenter_f1 - paragraph_floor_f1 >= 0.05` evaluated false
   against the facts this run was given, so the assumption "Block grouping
   extracts better than the deterministic paragraph floor" no longer holds.
@@ -206,11 +206,11 @@ the reports say so beneath their own tables.
 
 | | |
 | --- | --- |
-| Tests | **3478 passed**, coverage **98.58%** (gate 85%) |
-| ADRs | **40**, each written in Praxis's own schema |
-| ADR predicates that parse | 160 of 161 — **0.9938** |
+| Tests | **3487 passed**, coverage **98.59%** (gate 85%) |
+| ADRs | **41**, each written in Praxis's own schema |
+| ADR predicates that parse | 163 of 164 — **0.9939** |
 | Store schema | version 4 |
-| Demo store | 657 records, 1 breach |
+| Demo store | 669 records, 1 breach |
 
 Run the checks exactly as CI does:
 
@@ -271,8 +271,9 @@ docs/dogfood/    Praxis's predictions about its own construction, and the facts
 | --- | --- |
 | [`docs/PITCH.md`](docs/PITCH.md) | Twenty minutes: the demo, the four things worth looking at, and what is not true yet |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Every component, what is built, and the data model |
+| [`docs/PLATFORM.md`](docs/PLATFORM.md) | Praxis on OpenChoreo and AWS: how far to trust an AI SRE agent, and what is verified where |
 | [`docs/FUSION.md`](docs/FUSION.md) | The claim the product exists to make, and what is not built |
-| [`docs/adr/`](docs/adr/) | 40 decisions with their assumptions, predicates and expiry conditions |
+| [`docs/adr/`](docs/adr/) | 41 decisions with their assumptions, predicates and expiry conditions |
 | [`docs/reports/`](docs/reports/) | What each phase delivered and what the metrics said |
 | [`BACKLOG.md`](BACKLOG.md) | Known work, with the reason it was deferred |
 

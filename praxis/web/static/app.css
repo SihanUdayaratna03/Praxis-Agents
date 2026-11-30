@@ -689,3 +689,22 @@ a.item:hover {
 .trace .agent {
   font-weight: 600;
 }
+
+/* --- agent calibration ---------------------------------------------------- */
+
+.sre-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-inset);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sre-chart {
+  display: block;
+  max-width: 440px;
+  height: auto;
+  margin: var(--s4) auto 0;
+}

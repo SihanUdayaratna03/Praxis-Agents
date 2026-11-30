@@ -10,6 +10,7 @@ sentence rather than a silent upgrade.
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Annotated
 
 import typer
@@ -19,7 +20,7 @@ from praxis.config.settings import get_settings
 from praxis.obs.logging import configure_logging
 from praxis.store.errors import StoreError
 from praxis.store.repository import open_repository
-from praxis.web.server import DEFAULT_HOST, DEFAULT_PORT
+from praxis.web.server import DEFAULT_HOST, DEFAULT_PORT, DEFAULT_SRE_REPORTS
 from praxis.web.server import serve as run_server
 
 console = Console()
@@ -30,6 +31,12 @@ def serve(
         str, typer.Option(help="Interface to bind. Loopback unless you mean otherwise.")
     ] = DEFAULT_HOST,
     port: Annotated[int, typer.Option(help="Port to bind.")] = DEFAULT_PORT,
+    sre_reports: Annotated[
+        Path,
+        typer.Option(
+            envvar="PRAXIS_SRE_REPORTS", help="JSONL of RCA reports for Agent calibration."
+        ),
+    ] = DEFAULT_SRE_REPORTS,
 ) -> None:
     """Serve the dashboard and the landing page from the local store.
 
@@ -56,6 +63,6 @@ def serve(
     console.print(f"  provider   {settings.llm_provider.value}")
     console.print("  press Ctrl+C to stop")
     try:
-        run_server(repository, settings, host=host, port=port)
+        run_server(repository, settings, host=host, port=port, sre_reports=sre_reports)
     finally:
         repository.close()

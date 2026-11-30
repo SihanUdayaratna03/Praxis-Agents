@@ -20,6 +20,7 @@ from praxis.config.settings import Settings
 from praxis.obs.logging import get_logger
 from praxis.store.repository import Repository
 from praxis.web.routes import router
+from praxis.web.sre_routes import router as sre_router
 
 STATIC_ROOT: Final = Path(__file__).parent / "static"
 """The pages, shipped inside the wheel rather than looked up on the filesystem."""
@@ -29,10 +30,15 @@ DEFAULT_HOST: Final = "127.0.0.1"
 
 DEFAULT_PORT: Final = 8000
 
+DEFAULT_SRE_REPORTS: Final = Path("docs/dogfood/sre/rca_reports.jsonl")
+"""Where the Agent calibration page reads from unless told otherwise."""
+
 log = get_logger(__name__)
 
 
-def create_app(repository: Repository, *, provider: str) -> FastAPI:
+def create_app(
+    repository: Repository, *, provider: str, sre_reports: Path = DEFAULT_SRE_REPORTS
+) -> FastAPI:
     """Build the application around an already-open store.
 
     The repository is passed in rather than opened here so a test can hand it
@@ -42,6 +48,7 @@ def create_app(repository: Repository, *, provider: str) -> FastAPI:
     Args:
         repository: The store to read. Never written to.
         provider: Which LLM provider the traces came from, for the status chip.
+        sre_reports: JSONL of RCA reports for the Agent calibration page.
     """
     app = FastAPI(
         title="Praxis",
@@ -55,7 +62,9 @@ def create_app(repository: Repository, *, provider: str) -> FastAPI:
     # connection at once. See `routes.store`.
     app.state.lock = threading.Lock()
     app.state.provider = provider
+    app.state.sre_reports = sre_reports
     app.include_router(router)
+    app.include_router(sre_router)
 
     @app.get("/", include_in_schema=False)
     def landing() -> FileResponse:
@@ -77,6 +86,7 @@ def serve(
     *,
     host: str = DEFAULT_HOST,
     port: int = DEFAULT_PORT,
+    sre_reports: Path = DEFAULT_SRE_REPORTS,
 ) -> None:
     """Run the dashboard until interrupted.
 
@@ -85,7 +95,8 @@ def serve(
         settings: Read for the provider name shown in the status chip.
         host: Interface to bind. Loopback unless the caller says otherwise.
         port: Port to bind.
+        sre_reports: JSONL of RCA reports for the Agent calibration page.
     """
-    app = create_app(repository, provider=settings.llm_provider.value)
+    app = create_app(repository, provider=settings.llm_provider.value, sre_reports=sre_reports)
     log.info("dashboard_serving", host=host, port=port, provider=settings.llm_provider.value)
     uvicorn.run(app, host=host, port=port, log_level="warning")
