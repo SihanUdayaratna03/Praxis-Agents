@@ -24,8 +24,8 @@ uv run praxis serve            # http://127.0.0.1:8000
 ```
 
 No key, no account, no network after the install — invariant 1, and CI has no
-secret. `praxis demo seed` loads **this repository's own history**: 39 ADRs, the
-158 assumptions they rest on, 13 phase estimates and their outcomes, 645 records
+secret. `praxis demo seed` loads **this repository's own history**: 41 ADRs, the
+164 assumptions they rest on, 13 phase estimates and their outcomes, 669 records
 in all. Nothing in it is invented, and
 [`tests/demo/test_seed.py`](../tests/demo/test_seed.py) proves that rather than
 asserting it — every span is replayed against its document's bytes.
@@ -119,8 +119,8 @@ mock draws each field of an answer independently, so a cited passage and a
 quotation agree only by chance. Every table that reports such a number carries
 that caveat under it rather than in a footnote somewhere else.
 
-**Most of this project's own assumptions are unverified.** Of 158: **1**
-breached, **18** holding, **18** expired, and **121** unverified because
+**Most of this project's own assumptions are unverified.** Of 164: **1**
+breached, **18** holding, **18** expired, and **127** unverified because
 nothing has measured them. Three quarters of this system's stated beliefs about
 itself have never been checked, and the dashboard shows that as the majority it
 is rather than filtering it out of the chart.

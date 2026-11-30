@@ -11,6 +11,7 @@ const VIEWS = [
   { id: "assumptions", label: "Assumptions", glyph: "M10 3 17 16H3zM10 8v4M10 14v.5" },
   { id: "estimates", label: "Estimates", glyph: "M4 16V8M8 16V4M12 16v-6M16 16v-9" },
   { id: "calibration", label: "Calibration", glyph: "M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM10 7v3l2 2" },
+  { id: "agents", label: "Agent calibration", glyph: "M10 3.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM10 7v3.2l2.2 1.6M3 10h2M15 10h2" },
   { id: "queue", label: "Review queue", glyph: "M4 5h12v11H4zM7 9h6M7 12h4" },
   { id: "reasoning", label: "Reasoning", glyph: "M4 5h12v8H8l-4 3z" },
   { id: "timeline", label: "Audit trail", glyph: "M6 3v14M6 6h9M6 11h6" },
