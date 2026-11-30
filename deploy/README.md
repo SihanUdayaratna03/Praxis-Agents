@@ -42,3 +42,29 @@ them. The first real run is yours, and its result goes in `docs/PLATFORM.md`.
 - **Project.** Both components use the `default` project that the install
   creates. No Project resource is authored here.
 - **The images have not been built by the author.** CI builds both.
+
+## Game day
+
+A scripted agent diagnoses faults injected into the victim service, and Praxis
+measures it. The agent is a script, not a model: its skill and its stated
+confidence are parameters. The injected fault is the ground truth, so no review
+is needed.
+
+Without a cluster (the victim runs inside the script):
+
+```
+uv run python deploy/gameday/run.py --replay
+uv run praxis sre report --path .praxis-tmp/gameday_reports.jsonl
+```
+
+Against a running victim, for example through the OpenChoreo gateway:
+
+```
+uv run python deploy/gameday/run.py --url http://<gateway>/victim-http --incidents 6
+```
+
+Over HTTP a latency fault really sleeps, so keep `--incidents` small.
+
+With the defaults (30 incidents, skill 0.62, claimed confidence 0.85) Praxis
+reports the agent as overconfident on both alert classes. Seeds 7, 8 and 9 all
+do. A skill of 1.0 gives a calibrated agent and every assumption holds.
