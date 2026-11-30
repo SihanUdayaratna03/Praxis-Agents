@@ -1,0 +1,13 @@
+.git
+.venv
+.github
+.claude
+.codex
+.praxis-tmp
+**/__pycache__
+.pytest_cache
+.mypy_cache
+.ruff_cache
+tests
+my-corpus
+manual-docs

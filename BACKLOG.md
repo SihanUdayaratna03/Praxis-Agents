@@ -151,3 +151,14 @@ irreversible in reputation terms even though the flag itself is not.
 | The gap between mock-realistic and real model behaviour is unmeasured | ADR 0005 assumption 3. The first live run is set up to be a measurement rather than a surprise. |
 | `DecisionScout` on the cheapest tier may not have adequate recall | ADR 0006 assumption 2. The fix is a one-line re-tier; the point is to find out from the eval harness rather than guess now. |
 | Hand-written predicates may not parse once the Phase 5 DSL exists | ADR 0001 assumption 1. A small fixed set of files to migrate, and a finding the system is designed to surface. |
+
+## Platform (OpenChoreo, AWS)
+
+- **Dashboard base path.** Needed if the OpenChoreo gateway prefixes the route
+  (`/praxis-http/`). Add a `PRAXIS_BASE_PATH` setting and make the static and API
+  URLs relative to it. Not done: the first k3d run says whether it is needed.
+- **Persistent store in the cluster.** The docs page read does not cover volumes.
+  Revisit once the Workload volume options are verified.
+- **Alert rule with `triggerAiRca`.** The Trait/alert shape is not read yet, so it
+  is not authored.
+- **Real RCA report mapping.** ADR 0039. Needs one real report to map.

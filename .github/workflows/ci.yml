@@ -80,3 +80,32 @@ jobs:
           uv venv /tmp/verify
           VIRTUAL_ENV=/tmp/verify uv pip install dist/*.whl
           /tmp/verify/bin/praxis version
+
+  containers:
+    name: container images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: build both images
+        run: |
+          docker build -t praxis:ci .
+          docker build -t victim:ci -f deploy/victim/Dockerfile .
+      - name: praxis serves its seeded dashboard
+        run: |
+          docker run -d --name praxis -p 8000:8000 praxis:ci
+          for i in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:8000/api/docs >/dev/null && break
+            sleep 2
+          done
+          curl -fsS http://127.0.0.1:8000/api/docs >/dev/null
+          curl -fsS http://127.0.0.1:8000/static/app.js >/dev/null
+      - name: victim breaks on request
+        run: |
+          docker run -d --name victim -p 8080:8080 victim:ci
+          sleep 3
+          curl -fsS http://127.0.0.1:8080/healthz
+          curl -fsS -X POST -d '{"mode":"errors","rate":1.0}' http://127.0.0.1:8080/fault
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/work)" = "500"
+      - name: show logs on failure
+        if: failure()
+        run: docker logs praxis || true
