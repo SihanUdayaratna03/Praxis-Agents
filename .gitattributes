@@ -5,3 +5,4 @@
 *.gif binary
 *.db binary
 uv.lock -diff
+*.sh text eol=lf

@@ -89,6 +89,7 @@ Expiry conditions say when to re-check, not when the decision dies:
 | [0036](0036-the-dashboard-is-fastapi-over-a-frontend-with-no-build-step.md) | The dashboard is FastAPI over a frontend with no build step | accepted |
 | [0037](0037-the-dashboard-is-the-second-network-seam.md) | The dashboard is the second network seam, and it is named | accepted |
 | [0039](0039-rca-trust-is-arithmetic-over-reviewed-reports.md) | Measure an RCA agent's trust with arithmetic over reviewed reports | proposed |
+| [0040](0040-praxis-runs-as-one-replica-on-openchoreo.md) | Run Praxis on OpenChoreo as one replica, with the mock provider | proposed |
 
 0010 was decided during Phase 0 because Phase 1 needed a settled answer before
 it wrote its first database. Numbers are never reused or renumbered, so 0008

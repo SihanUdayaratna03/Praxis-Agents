@@ -1,0 +1,37 @@
+# Praxis dashboard as an OpenChoreo component. Shapes follow the v1.3.x docs:
+# https://openchoreo.dev/docs/tutorials/deploy-prebuilt-image/
+# The image is loaded into k3d with `k3d image import`, see deploy/README.md.
+apiVersion: openchoreo.dev/v1alpha1
+kind: Component
+metadata:
+  name: praxis
+  namespace: default
+spec:
+  owner:
+    projectName: default
+  componentType:
+    kind: ClusterComponentType
+    name: deployment/service
+  autoDeploy: true
+  parameters:
+    exposed: true
+    port: 8000
+    # One replica: the store is a single SQLite file with one writer (ADR 0040).
+    replicas: 1
+---
+apiVersion: openchoreo.dev/v1alpha1
+kind: Workload
+metadata:
+  name: praxis-workload
+  namespace: default
+spec:
+  owner:
+    componentName: praxis
+    projectName: default
+  container:
+    image: "praxis:local"
+  endpoints:
+    http:
+      port: 8000
+      type: HTTP
+      visibility: ["project", "external"]

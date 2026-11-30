@@ -1,0 +1,34 @@
+# The service the game day breaks. Same shapes as praxis.yaml.
+apiVersion: openchoreo.dev/v1alpha1
+kind: Component
+metadata:
+  name: victim
+  namespace: default
+spec:
+  owner:
+    projectName: default
+  componentType:
+    kind: ClusterComponentType
+    name: deployment/service
+  autoDeploy: true
+  parameters:
+    exposed: true
+    port: 8080
+    replicas: 1
+---
+apiVersion: openchoreo.dev/v1alpha1
+kind: Workload
+metadata:
+  name: victim-workload
+  namespace: default
+spec:
+  owner:
+    componentName: victim
+    projectName: default
+  container:
+    image: "victim:local"
+  endpoints:
+    http:
+      port: 8080
+      type: HTTP
+      visibility: ["project", "external"]
