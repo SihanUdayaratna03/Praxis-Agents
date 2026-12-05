@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urljoin
 
 import pytest
 from praxis.web.server import STATIC_ROOT
@@ -50,7 +51,7 @@ class Ids(HTMLParser):
             self.ids.add(str(found["id"]))
         for name in ("src", "href"):
             value = found.get(name)
-            if value and value.startswith("/static/"):
+            if value and value.startswith("static/"):
                 self.refs.add(value)
 
 
@@ -86,7 +87,7 @@ def test_every_page_parses(page: Path):
 def test_every_referenced_asset_exists(page: Path):
     """A stylesheet that 404s is a page that renders unstyled and green tests."""
     for ref in parsed(page).refs:
-        assert (STATIC_ROOT / ref.removeprefix("/static/")).is_file(), f"{page.name} -> {ref}"
+        assert (STATIC_ROOT / ref.removeprefix("static/")).is_file(), f"{page.name} -> {ref}"
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda p: p.name)
@@ -133,5 +134,32 @@ def test_the_id_detector_catches_a_lookup_nothing_declares(tmp_path):
 
 def test_the_detector_does_not_flag_a_local_reference():
     """The false positive that would get this check deleted."""
-    assert not REMOTE.search('<link rel="stylesheet" href="/static/praxis.css" />')
+    assert not REMOTE.search('<link rel="stylesheet" href="static/praxis.css" />')
     assert not REMOTE.search('<a href="#thesis">How it works</a>')
+
+
+LEAVES_PREFIX = re.compile(r"""(?:href|src)=["']/(?!/)|fetch\(["']/""")
+
+
+@pytest.mark.parametrize(
+    "page", [p for p in ASSETS if p.suffix in {".html", ".js"}], ids=lambda p: p.name
+)
+def test_no_root_absolute_urls(page: Path):
+    """Behind a gateway prefix a root-absolute URL leaves the prefix and 404s."""
+    assert not LEAVES_PREFIX.search(page.read_text(encoding="utf-8")), page.name
+
+
+def test_every_asset_resolves_under_a_gateway_prefix():
+    """The page at /prefix/dashboard must ask for /prefix/static/..., not /static/..."""
+    for page in PAGES:
+        for ref in parsed(page).refs:
+            url = urljoin("http://host/praxis-http/dashboard", ref)
+            assert url.startswith("http://host/praxis-http/static/"), f"{page.name} -> {url}"
+
+
+def test_the_prefix_detector_flags_a_root_absolute_url():
+    """Watched failing: the pattern must catch the bug it exists for."""
+    assert LEAVES_PREFIX.search('<link href="/static/app.css" />')
+    assert LEAVES_PREFIX.search('fetch("/api/overview")')
+    assert not LEAVES_PREFIX.search('<link href="static/app.css" />')
+    assert not LEAVES_PREFIX.search('<a href="#thesis">x</a>')

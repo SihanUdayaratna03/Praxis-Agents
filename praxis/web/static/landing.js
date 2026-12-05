@@ -30,8 +30,8 @@ function sentence(overview, fusion) {
 async function load() {
   try {
     const [overview, fusion] = await Promise.all([
-      fetch("/api/overview").then((r) => r.json()),
-      fetch("/api/fusion").then((r) => r.json()),
+      fetch("api/overview").then((r) => r.json()),
+      fetch("api/fusion").then((r) => r.json()),
     ]);
 
     set("p-provider", `${overview.provider} · offline`);

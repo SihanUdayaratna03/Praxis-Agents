@@ -30,10 +30,13 @@ them. The first real run is yours, and its result goes in `docs/PLATFORM.md`.
 
 ## Known unknowns
 
-- **The dashboard behind a path prefix.** The gateway routes by that prefix, and
-  the dashboard links to `/static/...` and `/api/...` from the root. If the
-  prefix is stripped, the page loads without its assets. If this happens it
-  needs a base-path option in the dashboard (see `BACKLOG.md`).
+- **The dashboard behind a path prefix.** Found on the first k3d run: the pages
+  asked for `/static/...` and `/api/...` from the root, which the gateway does
+  not route, so the dashboard loaded without its assets. The pages and scripts
+  now use relative URLs. Checked in a browser behind a stand-in proxy that strips
+  `/praxis-http`, and in CI by `tests/web/test_static.py`. Not yet re-checked
+  through the real gateway. The API docs page (`/api/docs`) is not covered: it
+  asks for its schema from the root.
 - **`parameters`** (`exposed`, `port`, `replicas`) are taken from the docs'
   private-registry example. `kubectl apply` will say if the type rejects them.
 - **Storage.** Praxis seeds its demo store at container start, on the container's

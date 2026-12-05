@@ -154,9 +154,6 @@ irreversible in reputation terms even though the flag itself is not.
 
 ## Platform (OpenChoreo, AWS)
 
-- **Dashboard base path.** Needed if the OpenChoreo gateway prefixes the route
-  (`/praxis-http/`). Add a `PRAXIS_BASE_PATH` setting and make the static and API
-  URLs relative to it. Not done: the first k3d run says whether it is needed.
 - **Persistent store in the cluster.** The docs page read does not cover volumes.
   Revisit once the Workload volume options are verified.
 - **Alert rule with `triggerAiRca`.** The Trait/alert shape is not read yet, so it
