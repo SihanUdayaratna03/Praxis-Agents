@@ -19,10 +19,19 @@ export const C = {
 const LIFT = 37;
 const RAIL_LIFT = 21;
 
+import fs from "node:fs";
+
 export const geo = [];
+// Per-scene settings the 3D builder needs: a board of its own size, for scenes with no header band.
+export const cfg = { board: null };
 export function reset() {
   geo.length = 0;
+  cfg.board = null;
 }
+
+// The OpenChoreo logo is the file the repository already carries, embedded byte for byte.
+const LOGO = `data:image/png;base64,${fs.readFileSync(new URL("../../docs/assets/openchoreo-logo.png", import.meta.url)).toString("base64")}`;
+export const logo = (x, y, h) => `<image href="${LOGO}" x="${x}" y="${y}" width="${(h * 656) / 169}" height="${h}"/>`;
 
 const esc = (s) => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
@@ -53,8 +62,8 @@ export const zone = (x, y, w, h, { dashed = false, fill = "#f8fafd", edge = C.ru
 };
 
 // A station: a short cylinder with a ring. A dashed ring marks a stand-in or something never applied.
-export function station(x, y, n, { color = C.ink, dashed = false } = {}) {
-  geo.push({ k: "station", x, y, color, dashed });
+export function station(x, y, n, { color = C.ink, dashed = false, shape = "round" } = {}) {
+  geo.push({ k: "station", x, y, color, dashed, shape });
   if (n === "") return "";
   return `<text x="${x}" y="${y + 6.5 - LIFT}" text-anchor="middle" class="num" fill="${color}">${esc(String(n))}</text>`;
 }
@@ -99,6 +108,8 @@ export function legendItem(x, y, kind, text) {
   let g = "";
   if (kind === "line") g = `<path d="M${x},${y - 5} h34" stroke="${C.indigo}" stroke-width="7" stroke-linecap="round"/>`;
   if (kind === "line2") g = `<path d="M${x},${y - 5} h34" stroke="${C.teal}" stroke-width="7" stroke-linecap="round"/>`;
+  if (kind === "amber") g = `<path d="M${x},${y - 5} h34" stroke="${C.amber}" stroke-width="7" stroke-linecap="round"/>`;
+  if (kind === "rose") g = `<path d="M${x},${y - 5} h34" stroke="${C.rose}" stroke-width="7" stroke-linecap="round"/>`;
   if (kind === "dots") g = `<path d="M${x},${y - 5} h34" stroke="${C.faint}" stroke-width="2.4" stroke-dasharray="1 7" stroke-linecap="round"/>`;
   if (kind === "tick") g = `<path d="M${x + 17},${y - 14} v18" stroke="${C.slate}" stroke-width="6" stroke-linecap="round"/>`;
   return g + `<text x="${x + 46}" y="${y}" class="s">${esc(text)}</text>`;
@@ -115,6 +126,9 @@ export function page(W, H, body) {
   .d { font-size: 16px; fill: ${C.text}; }
   .s { font-size: 14.5px; fill: ${C.text}; font-weight: 500; }
   .num { font-weight: 800; font-size: 18px; }
+  .a { font-weight: 600; font-size: 15.5px; fill: ${C.ink}; }
+  .hero { font-family: "Gelasio", Georgia, serif; font-weight: 700; font-size: 104px; fill: ${C.ink}; letter-spacing: -2px; }
+  .sub { font-size: 25px; fill: ${C.text}; }
 </style>
 ${body}
 </svg>`;

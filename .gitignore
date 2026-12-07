@@ -62,3 +62,6 @@ AGENTS.md
 *.tfstate.*
 terraform.tfvars
 *.auto.tfvars
+
+# diagram renderer dependencies
+scripts/diagrams/node_modules/

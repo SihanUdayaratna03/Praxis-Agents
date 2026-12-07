@@ -2,7 +2,7 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const { geo, W, H, svg } = window.__DATA;
+const { geo, cfg, W, H, svg } = window.__DATA;
 const PAPER = "#eef2f7";
 
 const canvas = document.getElementById("c");
@@ -54,7 +54,7 @@ scene.add(shadowFloor);
 
 const matte = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.62, metalness: 0.02, ...extra });
 // the board the whole map sits on, like a model on a plinth
-const BOARD = { x0: 36, y0: 146, x1: W - 36, y1: H - 46 };
+const BOARD = cfg.board || { x0: 36, y0: 146, x1: W - 36, y1: H - 46 };
 {
   const bw = BOARD.x1 - BOARD.x0;
   const bh = BOARD.y1 - BOARD.y0;
@@ -172,15 +172,22 @@ for (const g of geo) {
 for (const g of geo) {
   if (g.k === "track") addTube(sample(g.points, g.r), g.color, g.width * 0.036, 0.3);
   if (g.k === "arrow") {
+    // a flat triangle lying on the track, so it reads as an arrow from every side
     const [dx, dy] = dirs[g.dir];
     const a = P(g.x, g.y);
     const b = P(g.x + dx, g.y + dy);
     const v = new THREE.Vector3(b[0] - a[0], 0, b[1] - a[1]).normalize();
-    const cone = shade(new THREE.Mesh(new THREE.ConeGeometry(0.8, 1.7, 28), matte(g.color)));
-    cone.scale.y = 1;
-    cone.position.set(a[0], 0.5, a[1]);
-    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v);
-    scene.add(cone);
+    const tri = new THREE.Shape();
+    tri.moveTo(0, 1.15);
+    tri.lineTo(-0.95, -0.85);
+    tri.lineTo(0.95, -0.85);
+    tri.closePath();
+    const geometry = new THREE.ExtrudeGeometry(tri, { depth: 0.42, bevelEnabled: true, bevelSize: 0.09, bevelThickness: 0.09, bevelSegments: 2 });
+    geometry.rotateX(-Math.PI / 2);
+    const head = shade(new THREE.Mesh(geometry, matte(g.color)));
+    head.position.set(a[0], 0.28, a[1]);
+    head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, -1), v);
+    scene.add(head);
   }
   if (g.k === "rail") {
     frame(g.x + g.w / 2, g.y + g.h / 2, g.w, g.h, (grp, w, d) => {
@@ -217,14 +224,16 @@ for (const g of geo) {
   const hgt = 2.2;
   const body = shade(
     new THREE.Mesh(
-      new THREE.CylinderGeometry(r, r, hgt, 64),
+      new THREE.CylinderGeometry(r * (g.shape === "gem" ? 1.18 : 1), r * (g.shape === "gem" ? 1.18 : 1), hgt, g.shape === "gem" ? 4 : 64),
       g.dashed ? matte("#dfe6f0", { transparent: true, opacity: 0.7 }) : matte(g.color, { roughness: 0.5 }),
     ),
   );
   body.position.y = hgt / 2;
+  if (g.shape === "gem") body.rotation.y = Math.PI / 4;
   grp.add(body);
-  const cap = shade(new THREE.Mesh(new THREE.CylinderGeometry(r - 0.42, r - 0.42, 0.1, 64), matte("#ffffff", { roughness: 0.4 })));
+  const cap = shade(new THREE.Mesh(new THREE.CylinderGeometry(r - 0.42, r - 0.42, 0.1, g.shape === "gem" ? 4 : 64), matte("#ffffff", { roughness: 0.4 })));
   cap.position.y = hgt + 0.03;
+  if (g.shape === "gem") cap.rotation.y = Math.PI / 4;
   grp.add(cap);
   if (g.dashed) {
     // a dashed rim: short blocks around the top edge
