@@ -708,3 +708,47 @@ a.item:hover {
   height: auto;
   margin: var(--s4) auto 0;
 }
+
+.sre-pair {
+  padding: var(--s3) var(--s4);
+}
+
+.sre-pair h4 {
+  margin: 0 0 var(--s2);
+  font-size: 13px;
+}
+
+.sre-row {
+  display: grid;
+  grid-template-columns: 110px 1fr 44px;
+  align-items: center;
+  gap: var(--s2);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.sre-track {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.sre-fill {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+}
+
+.sre-fill.said {
+  background: var(--text-faint);
+}
+
+.sre-fill.right {
+  background: var(--violet);
+}
+
+.sre-value {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
