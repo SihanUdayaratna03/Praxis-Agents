@@ -5,7 +5,7 @@ import path from "node:path";
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright");
 import * as scenes from "./scenes.mjs";
-import { geo } from "./lib.mjs";
+import { cfg, geo } from "./lib.mjs";
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname));
 const types = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript" };
@@ -32,7 +32,7 @@ for (const name of process.argv.slice(2)) {
   page.on("pageerror", (e) => console.error("pageerror:", e.message));
   await page.addInitScript((data) => {
     window.__DATA = data;
-  }, { geo: JSON.parse(JSON.stringify(geo)), W, H, svg });
+  }, { geo: JSON.parse(JSON.stringify(geo)), cfg: JSON.parse(JSON.stringify(cfg)), W, H, svg });
   await page.goto(`http://127.0.0.1:${port}/scene3d.html`);
   await page.waitForFunction("window.__done === true", null, { timeout: 120000 });
   await page.evaluate(() => document.fonts.ready);
