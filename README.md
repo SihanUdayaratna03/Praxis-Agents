@@ -1,4 +1,15 @@
-   # Welcome to Praxis
+   # Praxis
+
+[![CI](https://github.com/SihanUdayaratna03/Praxis-Agents/actions/workflows/ci.yml/badge.svg)](https://github.com/SihanUdayaratna03/Praxis-Agents/actions/workflows/ci.yml)
+![Python 3.12](https://img.shields.io/badge/python-3.12-3776ab)
+![No API key needed](https://img.shields.io/badge/API%20key-not%20needed-0d8b7d)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-16233f)](LICENSE)
+
+[Quickstart](#quickstart--from-a-clean-clone-to-a-real-finding) ·
+[Architecture](#architecture) ·
+[Runs on OpenChoreo](#runs-on-openchoreo) ·
+[State](#state) ·
+[Going deeper](#going-deeper)
 
 **Decisions and estimates are the same kind of object, so Praxis makes them
 argue with each other.** A decision is captured with the assumptions it rests
@@ -12,6 +23,11 @@ Nothing else in the toolchain asks the question this makes possible: *given how
 wrong this person usually is about this kind of work, is this decision still
 standing on solid ground?*
 
+> **Also:** the same idea pointed at an AI SRE agent. Praxis checks what the agent
+> claimed against what happened, and measures how far to trust the next report.
+> See [Runs on OpenChoreo](#runs-on-openchoreo), with what is verified and what
+> is not.
+
 ---
 
 ## Quickstart — from a clean clone to a real finding
@@ -20,7 +36,7 @@ No API key, no account, no network after the install. `PRAXIS_LLM_PROVIDER=mock`
 is the default and the primary path, not a fallback — CI runs on it too.
 
 ```bash
-git clone https://github.com/SihanUdayaratna03/praxis.git && cd praxis
+git clone https://github.com/SihanUdayaratna03/Praxis-Agents.git && cd Praxis-Agents
 uv sync --all-groups          # fetches Python 3.12 and every dependency
 uv run praxis init            # create the store
 uv run praxis demo seed       # load Praxis's own history into it
@@ -62,6 +78,18 @@ uv run praxis doctor          # verify the install needs no credentials
 uv run praxis config          # resolved settings and the model routing table
 ```
 
+
+That prints, on a fresh seed (an excerpt):
+
+```
+praxis calibrate: OK
+  groups     5 read, 1 with enough history
+  findings   1 raised, 0 revised, 0 already standing
+  backtest   0.3333 of 3 corrections landed closer (mean log error 0.2552 -> 0.4367)
+  model      0 calls -- every component here is arithmetic
+    claude-opus-5: agent-implementation work is 1.5305x over, n=8, confidence=0.4476
+    claude-opus-5 / scaffolding: n=2, 2 estimates, 2 resolved
+```
 
 **Four refusals beside one answer is the product working, not failing.**
 `BiasDetective` will not state a factor below five resolved outcomes and there
@@ -302,6 +330,8 @@ praxis/          library and CLI (the only place typed business logic lives)
   store/         SQLite schema, migrations, repository, append-only audit trail
   web/           the read-only FastAPI layer and the dashboard it serves
 tests/           pytest + hypothesis
+deploy/          Dockerfile targets, OpenChoreo manifests, the game day driver, AWS Terraform
+scripts/         the diagram renderer and the AWS teardown script
 docs/adr/        architecture decision records, written in Praxis's own schema
 docs/reports/    one report per phase: what shipped, what the metrics said
 docs/dogfood/    Praxis's predictions about its own construction, and the facts
@@ -316,14 +346,13 @@ docs/dogfood/    Praxis's predictions about its own construction, and the facts
 | [`docs/PITCH.md`](docs/PITCH.md) | Twenty minutes: the demo, the four things worth looking at, and what is not true yet |
 | [`ARCHITECTURE.md`](ARCHITECTURE.md) | Every component, what is built, and the data model |
 | [`docs/PLATFORM.md`](docs/PLATFORM.md) | Praxis on OpenChoreo and AWS: how far to trust an AI SRE agent, and what is verified where |
+| [`deploy/README.md`](deploy/README.md) | Running it on a cluster: the k3d steps, the game day, and what is still unknown |
 | [`docs/FUSION.md`](docs/FUSION.md) | The claim the product exists to make, and what is not built |
 | [`docs/adr/`](docs/adr/) | 41 decisions with their assumptions, predicates and expiry conditions |
 | [`docs/reports/`](docs/reports/) | What each phase delivered and what the metrics said |
 | [`BACKLOG.md`](BACKLOG.md) | Known work, with the reason it was deferred |
 
 ---
-
-
 
 ## License
 

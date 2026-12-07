@@ -17,7 +17,7 @@ you read only one.
 ## Ninety seconds, from nothing
 
 ```bash
-git clone https://github.com/SihanUdayaratna03/praxis.git && cd praxis
+git clone https://github.com/SihanUdayaratna03/Praxis-Agents.git && cd Praxis-Agents
 uv sync --all-groups
 uv run praxis init && uv run praxis demo seed
 uv run praxis serve            # http://127.0.0.1:8000
