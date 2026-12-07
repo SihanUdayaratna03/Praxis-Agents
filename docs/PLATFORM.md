@@ -15,15 +15,15 @@ agent's stated confidence held up.
 | `praxis/sre/` report model, assumption checks, trust arithmetic | Written and tested in CI (fixtures only) |
 | `praxis sre report` | Written and tested in CI |
 | Fixtures in `docs/dogfood/sre/` | **Synthetic.** Not recorded from any real system |
-| `Dockerfile`, `deploy/victim/` (fault-injectable service), `deploy/openchoreo/*.yaml` | Written. Victim tested in CI; CI builds both images and smoke-tests them. Not yet applied to a cluster. See `deploy/README.md` |
-| `deploy/gameday/run.py`: scripted agent, fault injection, reports for `praxis sre report` | Written and tested in CI in replay mode. Not yet run against a cluster |
-| Dashboard page "Agent calibration" (`/api/sre`, plain SVG) | Written and tested in CI; seen rendering in a headless browser against the synthetic fixtures. Not seen on a cluster. ADR 0042 |
+| `Dockerfile`, `deploy/victim/` (fault-injectable service), `deploy/openchoreo/*.yaml` | Written. Victim tested in CI; CI builds both images and smoke-tests them. Applied once to a k3d cluster. See `deploy/README.md` |
+| `deploy/gameday/run.py`: scripted agent, fault injection, reports for `praxis sre report` | Written and tested in CI in replay mode. Run once against the victim on a k3d cluster (16 incidents) |
+| Dashboard page "Agent calibration" (`/api/sre`, plain SVG) | Written and tested in CI; seen rendering in a headless browser against the synthetic fixtures. Not looked at in a browser on a cluster. ADR 0042 |
 | Reading a real OpenChoreo report | Not done. The export format is not verified (ADR 0039) |
-| Running Praxis on an OpenChoreo cluster (k3d) | Not done |
+| Running Praxis on an OpenChoreo cluster (k3d) | **Run once**, 2026-12-06, in a GitHub Codespace, OpenChoreo v1.3.4. Both pods ran, the gateway served the dashboard and API, and a 16-incident game day ran against the victim. It found one bug (dashboard assets behind the gateway prefix, fixed). Not repeated and not in CI. See `deploy/README.md` |
 | `deploy/aws/terraform/`, `scripts/teardown-aws.sh` (VPC, Spot EKS, ECR, GitHub OIDC role, budget alarm) | Written. Offline checks in CI (no identifiers, no default for personal values) and `terraform fmt`/`validate` in CI. **Never applied**, `validate` has not been seen passing yet |
 | Running on AWS (EKS) | Not done |
 
-Nothing here has touched a cluster or an AWS account.
+Nothing here has touched an AWS account.
 
 ## How it works
 

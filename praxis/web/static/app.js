@@ -28,8 +28,9 @@ const GLYPH = {
 const view = document.getElementById("view");
 const title = document.getElementById("view-title");
 
+// Relative on purpose: behind a gateway prefix, "/api/x" would leave the prefix.
 async function api(path) {
-  const response = await fetch(path);
+  const response = await fetch(path.replace(/^\//, ""));
   if (!response.ok) throw new Error(`${path} answered ${response.status}`);
   return response.json();
 }
