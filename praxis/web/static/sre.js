@@ -59,6 +59,26 @@
         earned.</p>`;
   }
 
+  // The plain version first: two bars per alert class, said against earned.
+  function saidVsRight(groups) {
+    const measured = groups.filter((g) => g.measured);
+    if (!measured.length) return "";
+    const bar = (label, value, cls) =>
+      `<div class="sre-row"><span class="sre-label">${label}</span>
+        <span class="sre-track"><span class="sre-fill ${cls}" style="width:${pct(value)}"></span></span>
+        <span class="sre-value">${pct(value)}</span></div>`;
+    return measured
+      .map(
+        (g) => `<div class="sre-pair"><h4>${esc(g.alert_class)}</h4>
+          ${bar("agent said", g.mean_stated, "said")}
+          ${bar("actually right", g.hit_rate, "right")}
+          <p class="panel-note" style="padding:var(--s2) 0 0">When this agent says
+            ${pct(g.mean_stated)} sure, it has been right ${pct(g.hit_rate)} of the time
+            (${g.reviewed} reviewed incidents). Trust it about ${pct(g.hit_rate)}.</p></div>`,
+      )
+      .join("");
+  }
+
   function badge(group) {
     if (!group.measured) {
       const short = 5 - group.reviewed;
@@ -141,7 +161,7 @@
           ${o.held} held, ${o.breached} breached, ${o.unverifiable} unverifiable</span></div>` +
       `<div class="grid">
         <div class="stack">
-          ${panel("Stated confidence against how often right", reliability(data.groups))}
+          ${panel("What the agent said, against what it earned", saidVsRight(data.groups) + reliability(data.groups))}
         </div>
         <div class="stack span-rest">
           ${panel("Time-to-mitigate estimates", `<div class="bars">${factorBars(bars)}</div>`)}
