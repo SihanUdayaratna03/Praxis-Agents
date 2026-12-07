@@ -93,3 +93,15 @@ def test_the_seeded_record_count_is_the_one_the_readme_quotes():
     )
     repository.close()
     assert written == int(quoted.group(1).replace(",", ""))
+
+
+def test_every_image_the_readme_shows_exists_and_is_small_enough_to_commit():
+    """A diagram that moved or grew past the hook's limit has to break here."""
+    images = re.findall(r"!\[[^\]]*\]\((?!https?:)([^)#]+)", README) + re.findall(
+        r"<img src=\"(?!https?:)([^\"]+)\"", README
+    )
+    assert images
+    missing = sorted(image for image in images if not (REPO / image).exists())
+    assert missing == []
+    too_big = sorted(image for image in images if (REPO / image).stat().st_size > 512 * 1024)
+    assert too_big == []

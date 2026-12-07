@@ -1,0 +1,15 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: #eef2f7; overflow: hidden; }
+  canvas { position: absolute; left: 0; top: 0; display: block; }
+  #text { position: absolute; left: 0; top: 0; pointer-events: none; }
+  #frame { position: absolute; inset: 0; border: 2px solid #cfd8e4; pointer-events: none; }
+</style>
+<canvas id="c"></canvas>
+<div id="text"></div>
+<div id="frame"></div>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+<script type="module" src="./scene3d.js"></script>

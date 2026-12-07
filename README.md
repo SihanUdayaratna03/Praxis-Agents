@@ -86,6 +86,10 @@ one store per checkout.
 Ingestion verifies, both halves read the store, and the fusion layer is the only
 component that needs both.
 
+![Praxis pipeline as a 3D transit map: sources, ingestion, a fork into provenance and calibration, fusion, governance and the read-only dashboard, above the provider seam and the append-only store](docs/assets/architecture/system.webp)
+
+The same flow with every agent named:
+
 ```mermaid
 flowchart TB
     SRC["sources — md, txt, json"] --> ING
@@ -206,7 +210,7 @@ the reports say so beneath their own tables.
 
 | | |
 | --- | --- |
-| Tests | **3497 passed**, coverage **98.59%** (gate 85%) |
+| Tests | **3498 passed**, coverage **98.59%** (gate 85%) |
 | ADRs | **41**, each written in Praxis's own schema |
 | ADR predicates that parse | 163 of 164 — **0.9939** |
 | Store schema | version 4 |
@@ -236,6 +240,46 @@ uv run praxis eval .praxis-tmp/corpus --ablate       # and rung by rung
 
 `--ablate` grades seven cumulative rungs, each in a store of its own, so every
 component's contribution is a row rather than an assertion.
+
+---
+
+## Runs on OpenChoreo
+
+<img src="docs/assets/openchoreo-logo.png" alt="OpenChoreo" height="56">
+
+> OpenChoreo's SRE agent tells you the likely root cause. Praxis tells you how
+> often that agent has been right, and how much to trust the next one.
+
+[OpenChoreo](https://openchoreo.dev) is an open-source Kubernetes developer
+platform whose RCA agent writes a root-cause report with a stated confidence.
+Praxis treats that report as an AI decision with claims: it checks each claim
+against the telemetry that followed, then measures how often the agent's stated
+confidence held up. Groups with fewer than five reviewed reports get no number.
+Praxis is not affiliated with or endorsed by OpenChoreo or Choreo Labs. The logo above
+is theirs and is shown only to say what Praxis runs on.
+
+![Praxis on OpenChoreo in 3D: victim service, scripted agent, report, assumption checks, review and trust inside a k3d cluster, the calibration page, and the AWS stack marked as never applied](docs/assets/architecture/platform.webp)
+
+![The trust loop in 3D: agent report, assumption checks, review and trust, which weighs the next report, with the k3d game day figures of 83% said against 75% right](docs/assets/architecture/loop.webp)
+
+```bash
+uv run python deploy/gameday/run.py --replay   # scripted agent, fault injection, no cluster
+uv run praxis sre report --path .praxis-tmp/gameday_reports.jsonl
+uv run praxis serve                            # dashboard, page "Agent calibration"
+```
+
+| What | State |
+| ---- | ----- |
+| Report checks, trust arithmetic, game day in replay mode, dashboard page | Verified in CI on **synthetic** fixtures |
+| Container images, OpenChoreo manifests | Built and smoke-tested in CI. **Run once** on a k3d cluster (OpenChoreo v1.3.4, 2026-12-06): both pods ran, the gateway served the dashboard and API, and a 16-incident game day was scored. Not repeated and not in CI |
+| AWS Terraform | Written. **Never applied** to any AWS account |
+| A real OpenChoreo RCA report | **Not done.** The agent in the loop is scripted |
+
+The k3d game day scored 16 incidents against a scripted agent: it stated 83%
+confidence on average and was right 75% of the time. That shows the pipeline
+working end to end. It is not a finding about any real agent.
+
+Details, costs and teardown are in [`docs/PLATFORM.md`](docs/PLATFORM.md).
 
 ---
 
